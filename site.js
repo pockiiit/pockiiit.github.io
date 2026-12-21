@@ -113,7 +113,7 @@ function render(){
  alt.textContent=q('备用DMG（拖入应用程序）','DMG · Drag into Applications','DMG · 응용 프로그램으로 드래그','DMG版（アプリケーションにドラッグ）')
  link.textContent=q('下载Mac版ZIP','Download Mac ZIP','Mac ZIP 다운로드','Mac版ZIPをダウンロード')
  const copy=panel.querySelector('small')
- copy.textContent=q('退出旧版，解压后双击Pockiiit.app即可使用。','Quit the previous version, unzip and open Pockiiit.app.','이전 버전을 종료하고 압축을 푼 후 Pockiiit.app을 실행하세요.','旧版を終了し、解凍してPockiiit.appを開いてください。')
+ copy.textContent=''
  copy.append(document.createElement('br'),alt)
  }else{
  const fallback=document.createElement('a')
@@ -122,7 +122,7 @@ function render(){
  link.href=url.slice(0,-4)+'-Setup.exe'
  link.textContent=q('下载安装包','Get installer','설치 파일 다운로드','インストーラーをダウンロード')+' · Windows'
  const copy=panel.querySelector('small')
- copy.textContent=q('退出旧版，双击安装。安装后从开始菜单打开。','Quit the old version. Run Setup, then open from Start.','이전 버전을 종료하고 설치한 뒤 시작 메뉴에서 실행하세요.','旧版を終了してからインストールし、スタートメニューから開いてください。')
+ copy.textContent=''
  copy.append(document.createElement('br'),fallback)
  }
  })
