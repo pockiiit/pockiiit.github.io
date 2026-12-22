@@ -26,3 +26,14 @@ footer details{border:0;padding:0;color:#a32f60}footer details p{color:#2b425d;t
 @media(max-width:370px){.logo{font-size:23px;gap:4px}.logo img{width:34px}#lang{font-size:15px}.sky h1{font-size:42px}}
 .review .share{margin:0}
 #mobile{margin-bottom:20px}@media(min-width:821px){#mobile{display:none}}.daily .art em{left:22%;top:6%}footer details p{overflow-wrap:anywhere}#help a{overflow-wrap:anywhere;color:#a32f60}
+
+.sky .art .guest.inward,.sky.daily .art>img:nth-of-type(3){transform:scaleX(-1)}
+footer button[aria-controls]{background:none;color:#992955;box-shadow:none;border:0;padding:6px 3px;min-height:42px}
+footer button[aria-controls]::before{content:"▸ ";font-family:system-ui}
+footer button[aria-expanded=true]::before{content:"▾ "}
+footer button[aria-controls]:hover,footer button[aria-expanded=true]{text-decoration:underline;text-underline-offset:4px}
+footer>div:not([hidden]){flex:0 1 100%;max-width:720px;background:#fffdf7;border:2px solid #abc5d9;border-radius:10px;padding:16px 22px;text-align:left;line-height:1.75;font-family:system-ui,sans-serif;color:#273d54;font-size:15px;overflow-wrap:anywhere}
+footer>div p{margin:0}
+footer>div p+p{margin-top:12px}
+@media(max-width:600px){footer span{width:100%}footer{gap:4px 10px}footer>div:not([hidden]){padding:14px}}
+footer{max-width:820px}

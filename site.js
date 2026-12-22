@@ -10,7 +10,7 @@ const logo='<a class="logo" href="#top"><img width="46" src="media/device.png" a
 // Approved sprites and separate accessory layers retain their original aspect ratios.
 const art=()=>{
  const piece=(url,x,width,y)=>`<img alt="" src="${url}" style="left:${x}%;width:${width}%;bottom:${y}%">`
- const buddy=(i,x,w,y,accessory,pose='idle')=>`<div class="guest" style="left:${x}%;width:${w}%;bottom:${y}%">${piece(src(i,pose,i===3?'classic':'soft'),0,100,0)}${accessory}</div>`
+ const buddy=(i,x,w,y,accessory,pose='idle')=>`<div class="guest ${i===9?'inward':''}" style="left:${x}%;width:${w}%;bottom:${y}%">${piece(src(i,pose,i===3?'classic':'soft'),0,100,0)}${accessory}</div>`
  return `<div class="art winter-scene" aria-hidden="true">
  <b style="left:12%;top:12%">✦</b><b style="right:9%;top:4%">✧</b>
  ${piece('media/winter0.png',30.5,39,15)}
@@ -46,13 +46,26 @@ function render(){
  <p>${t('Pockiiit的部分编程和美术、音频创作使用了AI辅助工具。','AI tools assisted parts of the programming, art and audio.')}</p>
  <details><summary>${q('如何反馈','Feedback','의견 보내기','お問い合わせ')}</summary><p>${q('如果你在使用过程中遇到问题，或有任何建议，欢迎联系作者♡','Questions or suggestions? Contact the creator ♡','문제나 제안이 있다면 알려 주세요♡','ご質問やご意見をお寄せください♡')}</p>${q('联系作者邮箱','Email','이메일','メール')}　<a href="mailto:anycolorulike.lll@gmail.com">anycolorulike.lll@gmail.com</a></details></section>
  <footer><span>© 2026 Pockiiit</span>
- <details><summary>${t('使用条款','Terms & Conditions')}</summary><p>${t('网页试玩仅供个人体验，刷新后进度会重置。角色、音乐和相关标识的权利归各自权利人所有。','The demo is for personal use and resets on refresh. Characters, music and marks belong to their respective owners.')}</p></details>
- <details id="privacy"><summary>${t('隐私说明','Privacy')}</summary><p>${q('仅在本机记住语言偏好。试玩进度刷新后重置，不上传桌面存档。','Language is remembered locally. Reload resets play. No desktop saves are uploaded.','언어만 기기에 저장합니다. 새로 고치면 체험이 초기화됩니다. 저장 데이터를 업로드하지 않습니다.','言語設定のみ端末に保存。再読み込みで体験をリセットし、セーブは送信しません。')}</p></details></footer>`
+ <button type="button" aria-controls="terms" aria-expanded="false">${t('使用条款','Terms & Conditions')}</button>
+ <button type="button" aria-controls="privacy" aria-expanded="false">${t('隐私说明','Privacy')}</button>
+ <div id="terms" hidden><p>${q('Pockiiit是粉丝制作的非官方桌面陪伴应用，与KiiiKiii及其所属公司无关联。欢迎免费体验和分享官网链接。请勿冒充官方、转售或将应用和素材用于商业用途。','Pockiiit is a free fan project unaffiliated with KiiiKiii or their agency. Feel free to share the website. Please do not present it as official, resell it or use the app or assets commercially.','Pockiiit은 KiiiKiii 및 소속사와 무관한 팬 제작 앱입니다. 무료로 즐기고 사이트 링크를 공유해 주세요. 공식 사칭, 재판매 및 앱과 소재의 상업적 이용은 삼가 주세요.','PockiiitはKiiiKiiiおよび所属事務所とは関係のないファン制作の非公式アプリです。無料で楽しみ、サイトのリンクを共有できます。公式を装う行為、転売、アプリや素材の商用利用はご遠慮ください。')}</p>
+ <p>${q('角色原型参考自KiiiKiii官方周边。角色原型、音乐和标识等权利归各自权利人所有。更新或卸载前建议备份存档。如有使用或权益问题，请通过「关于Pockiiit」联系作者。','Characters are inspired by official KiiiKiii merchandise. Rights to the original designs, music and marks belong to their owners. Back up saves before updating or uninstalling. For support or rights inquiries, see About Pockiiit.','캐릭터는 KiiiKiii 공식 굿즈에서 영감을 받았습니다. 원본 디자인, 음악 및 로고의 권리는 각 권리자에게 있습니다. 업데이트나 삭제 전 데이터를 백업해 주세요. 문의는 Pockiiit 정보에서 할 수 있습니다.','キャラクターはKiiiKiii公式グッズを参考にしています。元のデザイン、音楽、ロゴの権利は各権利者に帰属します。更新や削除の前にバックアップをおすすめします。お問い合わせは「Pockiiitについて」からどうぞ。')}</p></div>
+ <div id="privacy" hidden><p>${q('网站会在您的设备上通过浏览器保存语言偏好。刷新页面后，试玩进度会重置。','Your browser saves your language preference on your device. Reloading resets the web demo.','브라우저가 사용자의 기기에 언어 설정을 저장합니다. 새로 고침하면 체험 진행 상황이 초기화됩니다.','お使いの端末のブラウザに言語設定を保存します。ページを再読み込みすると体験版の進行状況はリセットされます。')}</p>
+ <p>${q('桌面应用将伙伴、装扮、待办和专注记录保存在您的设备上，不会上传存档。桌宠使用当前鼠标位置和窗口位置、大小来互动。音乐分析在您的设备上完成，无需麦克风。点击「检查更新」时，应用会访问官网查询版本。','The desktop app keeps your companions, outfits, tasks and focus history on your device and does not upload saves. Interactions use pointer position and window geometry. Music is analyzed on your device without a microphone. Check for updates contacts this website.','앱은 친구, 꾸미기, 할 일과 집중 기록을 사용자의 기기에 저장하며 업로드하지 않습니다. 상호작용에 마우스 위치와 창 위치 및 크기를 사용합니다. 음악은 마이크 없이 기기에서 분석합니다. 업데이트 확인 시 이 사이트에 연결합니다.','仲間、着せ替え、タスク、集中記録はお使いの端末に保存され、アップロードされません。動作にはマウスの位置とウィンドウの位置・サイズを使います。音楽はマイクを使わず端末上で解析します。更新の確認時にこのサイトに接続します。')}</p></div></footer>`
+ const legal=main.querySelectorAll('footer button[aria-controls]')
+ function showPolicy(id){
+  for(const button of legal){
+   const target=button.getAttribute('aria-controls')
+   button.setAttribute('aria-expanded',String(target===id))
+   document.getElementById(target).hidden=target!==id
+  }
+ }
+ for(const button of legal)button.onclick=()=>showPolicy(button.getAttribute('aria-expanded')==='true'?null:button.getAttribute('aria-controls'))
  $('#gift').hidden=!winter
  if(!winter){$('.sky').classList.add('daily');$('.art').innerHTML=[6,3,9].map((i,k)=>'<img style="left:'+k*31+'%;width:36%;bottom:8%" src="'+src(i,'happy','soft')+'">').join('')+'<em>'+q('今天也陪着你♡','Here with you today ♡','오늘도 네 곁에♡','今日もそばにいるよ♡')+'</em>'}
  $('#copy').onclick=async()=>{const link=location.href.split('#')[0];try{await navigator.clipboard.writeText(link);$('#copy').textContent=q('已复制','Copied','복사됨','コピー済み')}catch{prompt('URL',link)}}
  $('#mobile').hidden=location.protocol==='file:'
- if(location.hash==='#privacy')$('#privacy').open=true
+ if(location.hash==='#privacy')showPolicy('privacy')
  $('#open').onclick=()=>{$('#letter').textContent=t('愿你今天的口袋里，装满暖乎乎的小事！','May your pocket be full of tiny joys today!');$('#open').hidden=true}
  const tour=$('.tour')
  $('#tabs').childNodes.forEach((b,i)=>b.onclick=()=>{
