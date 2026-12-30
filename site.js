@@ -3,7 +3,7 @@ let initial=navigator.language.slice(0,2)
 try{initial=localStorage.getItem('pockiiit.locale')||initial}catch{}
 let jp=initial==='ja',kr=initial==='ko',en=initial==='en',n=3,style='classic',sleep=false,follow=false,wear=0,tm
 const winterDate=d=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=3)
-const yearDate101=d=>(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===31)||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3)
+const yearDate101=d=>(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=30)||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3)
 let ny101=yearDate101(new Date())
 let winter=winterDate(new Date())
 const q=(zh,eng,k,j)=>jp?j:kr?k:en?eng:zh
@@ -11,7 +11,7 @@ const t=(a,b)=>jp||kr?(Array.isArray(a)?a.map(x=>(jp?ja:ko)[x]):(jp?ja:ko)[a]||b
 const logo='<a class="logo" href="#top"><img width="46" src="media/device.png" alt="">Pockiiit ✦</a>'
 // Approved sprites and separate accessory layers retain their original aspect ratios.
 let stopBanner=()=>{}
-const filmSeason=d=>yearDate101(d)||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===30)
+const filmSeason=yearDate101
 let showFilm=filmSeason(new Date())
 const art=(film=false)=>{
  if(film)return `<div class="art ny-film">
@@ -19,6 +19,14 @@ const art=(film=false)=>{
  <div class="ny-caption">✦ MIDNIGHT POP · 2027 <span><button type="button" id="film-sound" aria-pressed="false"></button> <button type="button" id="film-toggle"></button></span></div></div>`
  const piece=(url,x,width,y)=>`<img alt="" src="${url}" style="left:${x}%;width:${width}%;bottom:${y}%">`
  const buddy=(i,x,w,y,accessory,pose='idle')=>`<div class="guest ${i===9?'inward':''}" style="left:${x}%;width:${w}%;bottom:${y}%">${piece(src(i,pose,i===3?'classic':'soft'),0,100,0)}${accessory}</div>`
+ if(ny101)return `<div class="art winter-scene" aria-hidden="true">
+ <b style="left:6%;top:18%">✦</b><b style="right:7%;top:12%">✧</b>
+ ${piece('media/nyBalloon.png',15,19,56)}
+ ${piece('media/nyBalloon.png',68,17,61)}
+ ${piece('media/nyClock.png',35,30,49)}
+ ${buddy(6,0,32,12,piece('media/nyHat.png',36,42,65))}
+ ${buddy(9,67,33,14,piece('media/nyHat.png',38,42,62),'happy')}
+ ${buddy(3,32,33,0,piece('media/nyHat.png',32,42,72),'happy')}</div>`
  return `<div class="art winter-scene" aria-hidden="true">
  <b style="left:12%;top:12%">✦</b><b style="right:9%;top:4%">✧</b>
  ${piece('media/winter0.png',30.5,39,15)}
@@ -47,7 +55,7 @@ function render(){
  <small>${t('拖动伙伴，或者点点它。试玩只在本页生效，不会修改桌面版存档。','Drag or tap your buddy. This demo stays on the page and leaves desktop saves untouched.')}</small>
  <div class="demo-note"><span>${t('网页版只展示基础互动。想让伙伴住进你的桌面，陪你专注、听歌、布置小屋？','This is a small taste of the app. Bring a buddy to your desktop for focus sessions, music and room decorating.')}</span><a href="#download">${t('了解桌面版','Explore the app')} →</a></div></section>
  <section id="tour">${bar('02 / INSIDE POCKIIIT')}<div class="split"><div><h2>${t('口袋里有什么？','Inside the pocket')}</h2><div class="row" id="tabs">${tours.map(x=>'<button>'+x+'</button>').join('')}</div><p id="detail"></p><button id="motion" type="button"></button> <small>macOS · ${t('点击图片放大','Click to enlarge')}</small></div><img class="tour" tabindex="0" role="button" loading="lazy"></div></section>
- <section id="gift" class="gift"><img class="giftimg" src="media/winter1.png" alt=""><small>★ WINTER SPECIAL</small><h2>${t('雪夜口袋的圣诞来信','A winter letter')}</h2><p id="letter">${t('有一份来自伙伴的节日问候。','Your little friend left you a greeting.')}</p><button id="open">${t('拆开看看','Open letter')} ♡</button></section>
+ <section id="gift" class="gift"><img class="giftimg" src="media/nyBalloon.png" alt=""><small>★ MIDNIGHT POP · 2027</small><h2>${q('新年派对','New Year Party','새해 파티','新年パーティー')}</h2><p id="letter">${q('戴上派对帽，来小屋和伙伴们一起倒数吧！','Put on a party hat and count down with your buddies in the Little Room!','파티 모자를 쓰고 작은 방에서 친구들과 함께 카운트다운해요！','パーティー帽をかぶって、小さなお部屋で仲間と一緒にカウントダウンしよう！')}</p><button id="open">${q('查看邀请函','View invitation','초대장 보기','招待状を見る')} ♡</button></section>
  <section id="download">${bar('03 / DOWNLOAD')}<h2>${t('把伙伴带到桌面','Bring a buddy home')}</h2><div id="mobile"><p>${q('桌面版需在电脑上使用，可先在手机试玩。','Use a computer for the app or try the demo here.','앱은 컴퓨터에서, 체험은 여기에서.','アプリはパソコンで。スマホでは体験できます。')}</p><a class="btn" href="#demo">${t('在线试玩','Play here')}</a> <button id="copy">${q('复制网站链接','Copy link','링크 복사','リンクをコピー')}</button></div><div class="split">${['macOS 13+ · Apple Silicon / Intel','Windows 11 / 10 · x64'].map((x,i)=>'<div><h3>'+x+'</h3><button disabled>'+t('尚未开放下载','Coming soon')+'</button><p><small>'+(i?q('Windows版正在测试中','Windows testing in progress','Windows 버전 테스트 중','Windows版はテスト中です'):q('退出旧版，打开DMG，将Pockiiit拖入「应用程序」。','Quit the old version. Open the DMG and drag Pockiiit into Applications.','DMG를 열고 Pockiiit을 응용 프로그램으로 옮기세요. 업데이트 전에 이전 버전을 종료하세요.','DMGを開いてPockiiitをアプリケーションに移動します。更新前に旧版を終了してください。'))+'</small></p></div>').join('')}</div><details id="changes101"><summary>1.0.1 · ${q('版本记录','Release notes','업데이트 기록','更新履歴')}</summary>
  <p>${q('新增新年派对，修复部分问题。','New Year party and bug fixes.','새해 파티 추가 및 버그 수정.','新年パーティーの追加と不具合の修正。')}</p></details>
  <details><summary>${q('如何更新并保留存档','Upgrade with your saves','저장 데이터를 유지하며 업데이트','セーブを引き継いで更新')}</summary>
@@ -73,22 +81,16 @@ function render(){
   }
  }
  for(const button of legal)button.onclick=()=>showPolicy(button.getAttribute('aria-expanded')==='true'?null:button.getAttribute('aria-controls'))
- $('#gift').hidden=!winter
+ $('#gift').hidden=!ny101
  const info=main.querySelector('#help h2');if(info)info.append(' · 1.0.1')
  const banner=document.createElement('a')
  banner.href='#changes101'
  banner.style.cssText='display:block;background:#d9ebf7;color:#833452;padding:14px 20px;margin:12px 0;border-radius:10px;line-height:1.6'
- banner.textContent='✦ Pockiiit 1.0.1 · '+(ny101?q('新年礼物已送达！','New Year gifts are here!','새해 선물 도착!','新年のプレゼントが届きました！'):q('更新已上线','Update available','업데이트 출시','アップデート公開'))+'  '+q('查看更新','See changes','자세히','詳細')+' →'
+ banner.textContent='✦ Pockiiit 1.0.1 · '+(ny101?q('新年派对','New Year Party','새해 파티','新年パーティー'):q('更新已上线','Update available','업데이트 출시','アップデート公開'))+'  '+q('查看更新','See changes','자세히','詳細')+' →'
  banner.onclick=()=>{$('#changes101').open=true}
  $('#demo').before(banner)
- if(ny101){
-  $('#gift small').textContent='★ HAPPY 2027!'
-  $('#gift h2').textContent=q('新年小信','A New Year letter','새해 편지','新年の手紙')
-  $('#letter').textContent=q('12月31日至1月3日，在桌面版收藏与奖励中领取永久徽章和相框。','Claim a permanent badge and frame in desktop Rewards, Dec 31–Jan 3.','12월 31일부터 1월 3일까지 앱 보상에서 영구 배지와 액자를 받으세요.','12月31日から1月3日までアプリの報酬で記念バッジと額縁を受け取れます。')
- }
  
  if(ny101){
-   $('.giftimg').src='media/nyBadge.png'
    $('#wear').options[1].text=q('派对帽','Party hat','파티 모자','パーティ帽')
    $('#theme').options[0].text=q('新年口袋','New Year','새해 포켓','新年ポケット')
  }
@@ -169,7 +171,7 @@ function render(){
  $('#copy').onclick=async()=>{const link=location.href.split('#')[0];try{await navigator.clipboard.writeText(link);$('#copy').textContent=q('已复制','Copied','복사됨','コピー済み')}catch{prompt('URL',link)}}
  $('#mobile').hidden=location.protocol==='file:'
  if(location.hash==='#privacy')showPolicy('privacy')
- $('#open').onclick=()=>{$('#letter').textContent=ny101?q('新的一年，也把我放进口袋里吧！','Keep me in your pocket this year too!','올해도 나를 주머니에 넣어 줘!','今年もポケットに入れてね！'):t('愿你今天的口袋里，装满暖乎乎的小事！','May your pocket be full of tiny joys today!');$('#open').hidden=true}
+ $('#open').onclick=()=>{$('#letter').textContent=q('打开桌面版「小屋」，进入「跨年派对」。12月31日至1月3日，还可以在「收藏与奖励」领取新年徽章和相框。','Open Little Room in the desktop app and choose Midnight Party. Claim your badge and frame in Rewards from Dec 31 to Jan 3.','데스크톱 앱의 작은 방에서 새해 파티를 열어요. 12월 31일부터 1월 3일까지 보상에서 배지와 액자를 받아요.','デスクトップ版の小さなお部屋から年越しパーティーへ。12月31日から1月3日まで報酬でバッジと額縁を受け取れます。');$('#open').hidden=true}
  const tour=$('.tour')
  $('#tabs').childNodes.forEach((b,i)=>b.onclick=()=>{
  const motion=$('#motion'),gif=['desktop','room','dress'][i]
