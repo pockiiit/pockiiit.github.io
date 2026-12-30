@@ -15,7 +15,7 @@ const filmSeason=d=>yearDate101(d)||(d.getFullYear()===2026&&d.getMonth()===11&&
 let showFilm=filmSeason(new Date())
 const art=(film=false)=>{
  if(film)return `<div class="art ny-film">
- <video muted playsinline loop preload="none" poster="media/party101.png" src="media/party101.mp4" aria-label="${q('伙伴跨年派对倒数','New Year party countdown','새해 파티 카운트다운','年越しカウントダウン')}"></video>
+ <video muted playsinline loop preload="none" poster="media/party101.png?v=circle" src="media/party101.mp4?v=circle" aria-label="${q('伙伴跨年派对倒数','New Year party countdown','새해 파티 카운트다운','年越しカウントダウン')}"></video>
  <div class="ny-caption">✦ MIDNIGHT POP · 2027 <span><button type="button" id="film-sound" aria-pressed="false"></button> <button type="button" id="film-toggle"></button></span></div></div>`
  const piece=(url,x,width,y)=>`<img alt="" src="${url}" style="left:${x}%;width:${width}%;bottom:${y}%">`
  const buddy=(i,x,w,y,accessory,pose='idle')=>`<div class="guest ${i===9?'inward':''}" style="left:${x}%;width:${w}%;bottom:${y}%">${piece(src(i,pose,i===3?'classic':'soft'),0,100,0)}${accessory}</div>`
