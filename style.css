@@ -37,3 +37,10 @@ footer>div p{margin:0}
 footer>div p+p{margin-top:12px}
 @media(max-width:600px){footer span{width:100%}footer{gap:4px 10px}footer>div:not([hidden]){padding:14px}}
 footer{max-width:820px}
+.art.ny-film{pointer-events:auto;right:3%;top:50%;bottom:auto;transform:translateY(-50%);width:45%;max-width:490px;height:auto;border:2px solid #759aba;border-radius:16px;background:#effaff;padding:7px;box-shadow:0 5px #91b5ce,0 0 0 4px #ffffff70}
+.ny-film video{display:block;width:100%;aspect-ratio:3/2;border-radius:9px;background:#d7ebff}
+.ny-caption{display:flex;align-items:center;justify-content:space-between;color:#3d5b83;font-size:16px;padding:6px 4px 0 8px}
+#film-sound,#film-toggle{padding:1px 9px;min-width:36px;height:30px;line-height:1;font-size:15px;box-shadow:none}
+@media(max-width:820px){.sky:has(.ny-film){padding-bottom:26px}.art.ny-film{position:relative;inset:auto;transform:none;width:100%;max-width:410px;margin:26px auto 0}.ny-caption{font-size:14px}}
+
+@media(max-width:420px){.ny-caption{font-size:12px;padding-left:0;flex-wrap:wrap;gap:4px}.ny-caption span{margin-left:auto}#film-sound,#film-toggle{font-size:12px;padding:2px 5px;min-width:28px}}
