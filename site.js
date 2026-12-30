@@ -10,8 +10,11 @@ const q=(zh,eng,k,j)=>jp?j:kr?k:en?eng:zh
 const t=(a,b)=>jp||kr?(Array.isArray(a)?a.map(x=>(jp?ja:ko)[x]):(jp?ja:ko)[a]||b):en?b:a, id=i=>(i<5?'A':'B')+'-0'+(i%5+1),src=(i,s='idle',v=style)=>'media/'+id(i)+'_'+v+'_'+s+'.png'
 const logo='<a class="logo" href="#top"><img width="46" src="media/device.png" alt="">Pockiiit ✦</a>'
 // Approved sprites and separate accessory layers retain their original aspect ratios.
-const art=()=>{
- if(ny101)return `<div class="art ny-film">
+let stopBanner=()=>{}
+const filmSeason=d=>yearDate101(d)||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===30)
+let showFilm=filmSeason(new Date())
+const art=(film=false)=>{
+ if(film)return `<div class="art ny-film">
  <video muted playsinline loop preload="none" poster="media/party101.png" src="media/party101.mp4" aria-label="${q('伙伴跨年派对倒数','New Year party countdown','새해 파티 카운트다운','年越しカウントダウン')}"></video>
  <div class="ny-caption">✦ MIDNIGHT POP · 2027 <span><button type="button" id="film-sound" aria-pressed="false"></button> <button type="button" id="film-toggle"></button></span></div></div>`
  const piece=(url,x,width,y)=>`<img alt="" src="${url}" style="left:${x}%;width:${width}%;bottom:${y}%">`
@@ -29,7 +32,7 @@ const art=()=>{
 const headline=()=>'<h1>KiiiKiii in<br><span>your pocket!</span></h1>'+art()
 const bar=x=>'<div class="bar">'+x+'<span>✦ ✦ ✦</span></div>'
 function render(){
- $('.ny-film video')?.pause()
+ stopBanner()
  clearTimeout(tm)
  document.documentElement.lang=jp?'ja':kr?'ko':en?'en':'zh-CN'
  lang.value=document.documentElement.lang
@@ -88,6 +91,22 @@ function render(){
    $('.giftimg').src='media/nyBadge.png'
    $('#wear').options[1].text=q('派对帽','Party hat','파티 모자','パーティ帽')
    $('#theme').options[0].text=q('新年口袋','New Year','새해 포켓','新年ポケット')
+ }
+ if(showFilm){
+   const hero=$('.sky'), strip=document.createElement('div'), nav=document.createElement('div')
+   hero.classList.add('rotator')
+   strip.className='hero-strip'
+   const first=document.createElement('div')
+   first.className='hero-panel'
+   first.append(...hero.childNodes)
+   const second=document.createElement('div')
+   second.className='hero-panel'
+   second.innerHTML='<div class="party-heading">Happy<br><span>2027!</span></div>'+art(true)
+   second.append(first.querySelector('.row').cloneNode(true))
+   strip.append(first,second)
+   nav.className='hero-nav'
+   nav.innerHTML=`<button aria-label="${q('上一张','Previous','이전','前へ')}">◀</button><i></i><i></i><button aria-label="${q('下一张','Next','다음','次へ')}">▶</button><button></button>`
+   hero.append(strip,nav)
    const video=$('.ny-film video'), toggle=$('#film-toggle')
    const label=()=>{
      toggle.textContent=video.paused?'▶':'Ⅱ'
@@ -109,9 +128,42 @@ function render(){
    video.onplay=video.onpause=label
    video.onerror=()=>{toggle.hidden=true;sound.hidden=true}
    const play=()=>video.play().catch(label)
-   toggle.onclick=()=>video.paused?play():video.pause()
-   label()
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+   const [prev,next,auto]=nav.querySelectorAll('button')
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+   let index=0,timer,rotating=!reduced,point=null
+   function schedule(){
+     clearTimeout(timer)
+     auto.textContent=rotating?'Ⅱ':'▶'
+     auto.setAttribute('aria-label',rotating?q('暂停轮播','Pause slides','자동 전환 정지','自動切替を停止'):q('继续轮播','Resume slides','자동 전환 시작','自動切替を再開'))
+     if(rotating&&!document.hidden)timer=setTimeout(change,index?9000:5000)
+   }
+   function change(){
+     if(strip.contains(document.activeElement))auto.focus({preventScroll:true})
+     index=1-index
+     first.inert=index===1; second.inert=index===0
+     hero.classList.toggle('show-party',!!index)
+     if(index){video.currentTime=0;play()}
+     else {video.pause();video.muted=true;audioLabel()}
+     schedule()
+   }
+   first.onfocusin=second.onfocusin=()=>{rotating=false;schedule()}
+   prev.onclick=next.onclick=change
+   auto.onclick=()=>{rotating=!rotating;if(rotating&&index){video.muted=true;play()}schedule()}
+   toggle.onclick=()=>{rotating=false;schedule();video.paused?play():video.pause()}
+   sound.addEventListener('click',()=>{rotating=false;schedule()})
+   hero.addEventListener('touchstart',e=>{point=e.touches.length===1?e.touches[0]:null;clearTimeout(timer)},{passive:true})
+   hero.addEventListener('touchend',e=>{
+     const p=e.changedTouches[0]
+     if(point&&Math.abs(p.clientX-point.clientX)>42&&Math.abs(p.clientX-point.clientX)>1.4*Math.abs(p.clientY-point.clientY))change()
+     else schedule()
+     point=null
+   },{passive:true})
+   hero.addEventListener('touchcancel',schedule)
+   hero.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change()}}
+   function visible(){if(document.hidden)video.pause();else if(index&&rotating)play();schedule()}
+   document.addEventListener('visibilitychange',visible)
+   stopBanner=()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',visible);video.pause();stopBanner=()=>{}}
+   second.inert=true;label();schedule()
  }
  if(!winter){$('.sky').classList.add('daily');$('.art').innerHTML=[6,3,9].map((i,k)=>'<img style="left:'+k*31+'%;width:36%;bottom:8%" src="'+src(i,'happy','soft')+'">').join('')+'<em>'+q('今天也陪着你♡','Here with you today ♡','오늘도 네 곁에♡','今日もそばにいるよ♡')+'</em>'}
  $('#copy').onclick=async()=>{const link=location.href.split('#')[0];try{await navigator.clipboard.writeText(link);$('#copy').textContent=q('已复制','Copied','복사됨','コピー済み')}catch{prompt('URL',link)}}
@@ -197,6 +249,6 @@ function render(){
 lang.onchange=()=>{try{localStorage.setItem('pockiiit.locale',lang.value)}catch{}jp=lang.value==='ja';en=lang.value==='en';kr=lang.value==='ko';render()}
 render()
 
-function refreshSeason(){const next=winterDate(new Date());const ny=yearDate101(new Date());if(next!==winter||ny!==ny101){winter=next;ny101=ny;render()}}
+function refreshSeason(){const next=winterDate(new Date());const ny=yearDate101(new Date());const film=filmSeason(new Date());if(next!==winter||ny!==ny101||film!==showFilm){showFilm=film;winter=next;ny101=ny;render()}}
 setInterval(refreshSeason,30000)
 document.addEventListener('visibilitychange',refreshSeason)
